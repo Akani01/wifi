@@ -147,7 +147,6 @@ INSTALLED_APPS = [
     'django.contrib.sites',
     'django.contrib.sitemaps',
     'ckeditor',
-    'ckeditor_uploader',
     # Utilities
     'django_extensions',
 
