@@ -16,13 +16,13 @@
 			{
 			  "@context": "https://schema.org",
 			  "@type": "Organization",
-			  "name": "Tolleya",
-			  "url": "https://tolleya.co.za",
-			  "logo": "https://tolleya.co.za/favicon.ico"
+			  "name": "OppoGlobe",
+			  "url": "https://oppoglobe.co.za",
+			  "logo": "https://oppoglobe.co.za/favicon.ico"
 			}
 		</script>
 		<!-- Title -->
-        <title>Tolleya</title>
+        <title>OppoGlobe | People, Places & Opportunities</title>
 
         <!-- Favicon -->
         <link rel="icon" type="image/png" href="{% url 'favicon' %}">
@@ -53,7 +53,7 @@
         <script>
             const link = document.querySelector("link[rel~='icon']");
             if (link) {
-                link.href = "{% static 'images/logo.png' %}?v=" + new Date().getTime();
+                link.href = "{% static 'images/oppoglobe-logo.png' %}?v=" + new Date().getTime();
             }
         </script>
 
@@ -1187,6 +1187,440 @@
                 }
             }
 
+        
+            /* =========================================================
+               OPPOGLOBE CONTACT, NEWSLETTER, SOCIAL & CHAT REFINEMENT
+               ========================================================= */
+            .logo-section a,
+            .side-nav-shop-logo a,
+            .og-footer-brand {
+                display: inline-flex;
+                align-items: center;
+                text-decoration: none;
+            }
+
+            .logo-section a img {
+                display: block;
+                max-width: 100%;
+                height: auto;
+            }
+
+            .side-nav-shop-logo,
+            .side-nav-shop-logo .shop-logo-container {
+                cursor: pointer;
+            }
+
+            /* One accessible search panel shared by desktop and mobile triggers. */
+            .search-dropdown {
+                display: none;
+            }
+
+            .search-dropdown.is-open {
+                display: block !important;
+            }
+
+            @media (max-width: 991.98px) {
+                .search-dropdown.is-open {
+                    position: fixed !important;
+                    top: 72px !important;
+                    left: 12px !important;
+                    right: 12px !important;
+                    width: auto !important;
+                    max-width: 620px;
+                    margin: 0 auto;
+                    border: 1px solid rgba(15, 91, 53, .16);
+                    border-radius: 16px;
+                    padding: 12px;
+                    box-shadow: 0 16px 42px rgba(10, 35, 25, .18);
+                    z-index: 1205;
+                }
+            }
+
+            /* Chat launchers sit above, not on top of, the mobile navigation. */
+            .mobile-bottom-navbar {
+                z-index: 1100 !important;
+            }
+
+            #bp-web-widget-container,
+            .bpWebchat,
+            .bp-widget-web,
+            .bpFab,
+            iframe[src*="botpress"],
+            iframe[id*="botpress"],
+            #wa-widget-send-button,
+            .wa-widget-send-button,
+            iframe[src*="wati"],
+            iframe[id*="wati"] {
+                z-index: 1080 !important;
+            }
+
+            @media (max-width: 991.98px) {
+                #bp-web-widget-container,
+                .bpWebchat,
+                .bp-widget-web,
+                .bpFab,
+                iframe[src*="botpress"],
+                iframe[id*="botpress"] {
+                    bottom: calc(82px + env(safe-area-inset-bottom)) !important;
+                    right: 12px !important;
+                    left: auto !important;
+                    max-height: calc(100dvh - 170px) !important;
+                }
+
+                #wa-widget-send-button,
+                .wa-widget-send-button,
+                iframe[src*="wati"],
+                iframe[id*="wati"] {
+                    bottom: calc(82px + env(safe-area-inset-bottom)) !important;
+                    left: 12px !important;
+                    right: auto !important;
+                }
+
+                .bpWebchat,
+                .bp-widget-web,
+                iframe[src*="botpress"] {
+                    max-width: calc(100vw - 24px) !important;
+                }
+            }
+
+            /* Futuristic but restrained contact panel. */
+            .og-contact-section {
+                position: relative;
+                overflow: hidden;
+                padding: clamp(28px, 5vw, 64px) 0 !important;
+                background:
+                    radial-gradient(circle at 8% 12%, rgba(22, 163, 74, .10), transparent 30%),
+                    radial-gradient(circle at 92% 82%, rgba(34, 197, 94, .10), transparent 32%),
+                    #f6fbf7;
+            }
+
+            .og-contact-section::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+                opacity: .32;
+                background-image: linear-gradient(rgba(16, 92, 51, .045) 1px, transparent 1px),
+                                  linear-gradient(90deg, rgba(16, 92, 51, .045) 1px, transparent 1px);
+                background-size: 34px 34px;
+                mask-image: linear-gradient(to bottom, black, transparent 82%);
+            }
+
+            .og-contact-section > .container {
+                position: relative;
+                z-index: 1;
+            }
+
+            .og-contact-section h6 {
+                color: #103b26;
+                letter-spacing: -.02em;
+            }
+
+            .og-contact-section .row.g-4 > [class*="col-"] > .h-100 {
+                overflow: hidden;
+                border: 1px solid rgba(16, 120, 65, .16);
+                border-radius: 20px;
+                background: rgba(255,255,255,.88);
+                box-shadow: 0 12px 32px rgba(14, 66, 39, .07);
+            }
+
+            .og-contact-section iframe {
+                display: block;
+                width: 100%;
+                min-height: 300px;
+                border: 0;
+                border-radius: 18px;
+            }
+
+            .og-contact-section .row.g-4 > .col-lg-6:last-child {
+                display: flex;
+                align-items: center;
+            }
+
+            .og-contact-section .row.g-4 > .col-lg-6:last-child > .row {
+                width: 100%;
+                margin: 0;
+                padding: clamp(16px, 2.5vw, 28px);
+                border: 1px solid rgba(16, 120, 65, .16);
+                border-radius: 20px;
+                background: rgba(255,255,255,.9);
+                box-shadow: 0 12px 32px rgba(14, 66, 39, .07);
+            }
+
+            .og-contact-section .row.g-4 > .col-lg-6:last-child .col-md-4 {
+                margin-bottom: 0 !important;
+                padding: 12px;
+            }
+
+            .og-contact-section .row.g-4 > .col-lg-6:last-child .col-md-4 > .d-flex {
+                height: 100%;
+                gap: 10px;
+                padding: 16px 12px;
+                border: 1px solid #e5f1e8;
+                border-radius: 14px;
+                background: linear-gradient(145deg, #fff, #f3faf5);
+            }
+
+            .og-contact-section .row.g-4 > .col-lg-6:last-child i {
+                display: inline-flex;
+                flex: 0 0 42px;
+                width: 42px;
+                height: 42px;
+                align-items: center;
+                justify-content: center;
+                margin: 0 !important;
+                border-radius: 12px;
+                color: #08783d !important;
+                background: #e5f7eb;
+                font-size: 20px;
+            }
+
+            .og-contact-section .row.g-4 > .col-lg-6:last-child h6 {
+                font-size: 14px;
+                line-height: 1.4;
+                overflow-wrap: anywhere;
+            }
+
+            .og-contact-link {
+                color: #168044;
+                text-decoration: none;
+                overflow-wrap: anywhere;
+            }
+
+            .og-contact-link:hover {
+                color: #075b2d;
+                text-decoration: underline;
+            }
+
+            /* Newsletter email field: clean pill-like input with clear action. */
+            .og-newsletter-form {
+                width: 100%;
+                padding: 14px;
+                border: 1px solid rgba(16, 120, 65, .15);
+                border-radius: 18px;
+                background: #fff;
+                box-shadow: 0 10px 28px rgba(14, 66, 39, .07);
+            }
+
+            .og-newsletter-fields {
+                flex: 1 1 auto;
+                min-width: 0;
+                width: 100%;
+            }
+
+            .og-newsletter-fields p {
+                margin: 0 !important;
+                width: 100%;
+            }
+
+            .og-newsletter-fields label {
+                display: block;
+                margin: 0 0 6px;
+                color: #355844;
+                font-size: 12px;
+                font-weight: 600;
+            }
+
+            .og-newsletter-fields input,
+            .og-newsletter-fields input[type="email"],
+            .og-newsletter-fields input[type="text"] {
+                display: block;
+                width: 100% !important;
+                min-height: 48px;
+                padding: 12px 15px !important;
+                border: 1px solid #d8e8dc !important;
+                border-radius: 12px !important;
+                outline: none;
+                background: #f8fcf9 !important;
+                color: #153d27 !important;
+                box-shadow: none !important;
+                font: inherit;
+            }
+
+            .og-newsletter-fields input:focus {
+                border-color: #159447 !important;
+                background: #fff !important;
+                box-shadow: 0 0 0 4px rgba(21, 148, 71, .10) !important;
+            }
+
+            .og-subscribe-button {
+                min-height: 48px;
+                padding: 11px 20px !important;
+                border: 0 !important;
+                border-radius: 12px !important;
+                background: linear-gradient(135deg, #08783d, #16a34a) !important;
+                color: #fff !important;
+                font-weight: 700 !important;
+                box-shadow: 0 8px 18px rgba(8, 120, 61, .20);
+                white-space: nowrap;
+                transition: transform .18s ease, box-shadow .18s ease;
+            }
+
+            .og-subscribe-button:hover,
+            .og-subscribe-button:focus-visible {
+                transform: translateY(-2px);
+                box-shadow: 0 12px 24px rgba(8, 120, 61, .27);
+                color: #fff !important;
+            }
+
+            .og-footer-newsletter-form {
+                display: grid;
+                gap: 10px;
+                width: 100%;
+            }
+
+            .og-footer-newsletter-form .og-subscribe-button {
+                width: 100%;
+            }
+
+            /* Footer social controls: consistent hit areas and reliable pointer targets. */
+            #footer .og-footer-social {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 10px;
+                padding: 12px 0;
+                margin: 12px 0 0;
+                list-style: none;
+            }
+
+            #footer .og-footer-social li {
+                margin: 0;
+                padding: 0;
+            }
+
+            #footer .og-footer-social a {
+                position: relative;
+                z-index: 2;
+                display: inline-flex !important;
+                width: 44px;
+                height: 44px;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid rgba(255,255,255,.24);
+                border-radius: 14px;
+                background: rgba(255,255,255,.10);
+                color: #fff !important;
+                font-size: 19px;
+                text-decoration: none !important;
+                cursor: pointer;
+                pointer-events: auto !important;
+                transition: background .18s ease, transform .18s ease, border-color .18s ease;
+            }
+
+            #footer .og-footer-social a:hover,
+            #footer .og-footer-social a:focus-visible {
+                transform: translateY(-3px);
+                border-color: rgba(255,255,255,.6);
+                background: rgba(255,255,255,.22);
+                color: #fff !important;
+                outline: none;
+            }
+
+            .og-footer-brand {
+                gap: 10px;
+                margin-bottom: 12px;
+                color: inherit;
+                font-weight: 600;
+            }
+
+            .og-footer-brand img {
+                width: 38px;
+                height: 38px;
+                object-fit: contain;
+            }
+
+            .og-footer-brand:hover {
+                color: #198754;
+            }
+
+            @media (max-width: 767.98px) {
+                .og-contact-section {
+                    padding: 28px 0 34px !important;
+                }
+
+                .og-contact-section iframe {
+                    min-height: 230px;
+                }
+
+                .og-contact-section .row.g-4 > .col-lg-6:last-child > .row {
+                    padding: 10px;
+                }
+
+                .og-contact-section .row.g-4 > .col-lg-6:last-child .col-md-4 {
+                    flex: 0 0 100%;
+                    max-width: 100%;
+                }
+
+                .og-contact-section .row.g-4 > .col-lg-6:last-child .col-md-4 > .d-flex {
+                    min-height: 76px;
+                }
+
+                .og-newsletter-form {
+                    padding: 12px;
+                }
+
+                .og-newsletter-form .og-subscribe-button {
+                    width: 100%;
+                }
+
+                #footer .og-footer-social a {
+                    width: 46px;
+                    height: 46px;
+                }
+            }
+
+        
+            .social-store-badges,
+            .social-share-store,
+            .social-icons {
+                position: relative;
+                z-index: 3;
+            }
+
+            .social-store-badges .social-badge,
+            .social-share-store a,
+            .social-icons .icon-link {
+                position: relative;
+                z-index: 4;
+                flex: 0 0 auto;
+                cursor: pointer;
+                pointer-events: auto !important;
+                -webkit-tap-highlight-color: transparent;
+            }
+
+            .social-store-badges .social-badge {
+                width: 34px;
+                height: 34px;
+                font-size: 15px;
+                border-radius: 10px;
+            }
+
+            .social-store-badges .social-badge i {
+                font-size: 15px;
+            }
+
+            .social-share-store a {
+                width: 42px;
+                height: 42px;
+                border-radius: 12px;
+                font-size: 17px;
+            }
+
+            .social-icons .icon-link {
+                width: 42px;
+                height: 42px;
+                margin: 0 6px 6px 0;
+                border-radius: 12px;
+            }
+
+            .social-store-badges .social-badge:focus-visible,
+            .social-share-store a:focus-visible,
+            .social-icons .icon-link:focus-visible {
+                outline: 3px solid rgba(22, 163, 74, .35);
+                outline-offset: 2px;
+            }
+
         </style>
     </head>
     <body>
@@ -1197,14 +1631,14 @@
             <!-- SHOP LOGO SECTION - NEWLY ADDED -->
             <div class="side-nav-shop-logo">
                 <div class="shop-logo-container">
-                    <img src="{% static 'images/shop-logo.png' %}" alt="Tolleya Shop" class="shop-logo-large">
+                    <img src="{% static 'images/oppoglobe-logo.png' %}" alt="OppoGlobe logo" class="shop-logo-large">
                     <span class="shop-logo-badge">NEW</span>
                 </div>
                 <div class="side-nav-shop-info">
-                    <div class="side-nav-shop-title">Tolleya Shop</div>
-                    <div class="side-nav-shop-subtitle">Shop Now →</div>
+                    <div class="side-nav-shop-title">Visit OppoGlobe</div>
+                    <div class="side-nav-shop-subtitle">People • Places • Opportunities</div>
                 </div>
-                <a href="https://tolleya.com" target="_blank" class="stretched-link"></a>
+                <a href="https://oppoglobe.co.za/" class="stretched-link" aria-label="Open OppoGlobe"></a>
             </div>
             
             <ul class="side-nav-items">
@@ -1321,7 +1755,7 @@
                 </li>
                 
                 <li class="side-nav-item">
-                    <a href="https://tolleya.com" target="_blank" class="side-nav-link">
+                    <a href="https://oppoglobe.co.za/" class="side-nav-link">
                         <i class="icofont icofont-briefcase"></i>
                         Apply for Jobs
                     </a>
@@ -1387,7 +1821,9 @@
                                         <div class="left-section">
                                             <!-- Logo Section -->
                                             <div class="logo-section">
-                                                <img src="{% static 'images/logo.png' %}" alt="Logo">
+                                                <a href="https://oppoglobe.co.za/" aria-label="Visit OppoGlobe home">
+                                                    <img src="{% static 'images/oppoglobe-logo.png' %}" alt="OppoGlobe logo">
+                                                </a>
                                             </div>
                                             <div onclick="window.location='{% url 'index' %}';" style="cursor: pointer;">
                                                 <button class="icon-button">
@@ -1467,27 +1903,49 @@
 
                                             </style>
                                             <script>
-                                                document.addEventListener("DOMContentLoaded", function () {
-                                                const searchToggle = document.getElementById("searchToggle");
+                                            document.addEventListener("DOMContentLoaded", function () {
+                                                const desktopSearchToggle = document.getElementById("searchToggle");
+                                                const mobileSearchToggle = document.getElementById("mobileSearchToggle");
                                                 const searchDropdown = document.getElementById("searchDropdown");
+                                                const searchInput = searchDropdown ? searchDropdown.querySelector('input[name="q"]') : null;
 
-                                                searchToggle.addEventListener("click", function () {
-                                                    // Toggle visibility
-                                                    if (searchDropdown.style.display === "none" || !searchDropdown.style.display) {
-                                                        searchDropdown.style.display = "block";
-                                                    } else {
-                                                        searchDropdown.style.display = "none";
+                                                function setSearchOpen(open) {
+                                                    if (!searchDropdown) return;
+                                                    searchDropdown.classList.toggle("is-open", open);
+                                                    searchDropdown.setAttribute("aria-hidden", String(!open));
+                                                    if (desktopSearchToggle) desktopSearchToggle.setAttribute("aria-expanded", String(open));
+                                                    if (mobileSearchToggle) mobileSearchToggle.setAttribute("aria-expanded", String(open));
+                                                    if (open && searchInput) {
+                                                        window.setTimeout(function () { searchInput.focus(); }, 80);
+                                                    }
+                                                }
+
+                                                function toggleSearch(event) {
+                                                    if (event) {
+                                                        event.preventDefault();
+                                                        event.stopPropagation();
+                                                    }
+                                                    setSearchOpen(!searchDropdown.classList.contains("is-open"));
+                                                }
+
+                                                if (desktopSearchToggle) desktopSearchToggle.addEventListener("click", toggleSearch);
+                                                if (mobileSearchToggle) mobileSearchToggle.addEventListener("click", toggleSearch);
+
+                                                document.addEventListener("click", function (event) {
+                                                    if (!searchDropdown || !searchDropdown.classList.contains("is-open")) return;
+                                                    if (!searchDropdown.contains(event.target) &&
+                                                        event.target !== desktopSearchToggle &&
+                                                        !desktopSearchToggle?.contains(event.target) &&
+                                                        event.target !== mobileSearchToggle &&
+                                                        !mobileSearchToggle?.contains(event.target)) {
+                                                        setSearchOpen(false);
                                                     }
                                                 });
 
-                                                // Close dropdown when clicking outside
-                                                document.addEventListener("click", function (event) {
-                                                    if (!searchDropdown.contains(event.target) && !searchToggle.contains(event.target)) {
-                                                        searchDropdown.style.display = "none";
-                                                    }
+                                                document.addEventListener("keydown", function (event) {
+                                                    if (event.key === "Escape") setSearchOpen(false);
                                                 });
                                             });
-
                                             </script>
                                             <div class="menu">
                                                 <!-- AI Magic Button -->
@@ -1547,8 +2005,8 @@
                                                     <li><a href="{% url 'index' %}">Home</a></li>
                                                     <!-- NEW SHOP LINK WITH LOGO -->
                                                     <li>
-                                                        <a href="https://tolleya.com" target="_blank" class="dropdown-shop-item">
-                                                            <img src="{% static 'images/shop-logo.png' %}" alt="Shop" class="dropdown-shop-logo">
+                                                        <a href="https://oppoglobe.co.za/" class="dropdown-shop-item">
+                                                            <img src="{% static 'images/oppoglobe-logo.png' %}" alt="OppoGlobe" class="dropdown-shop-logo">
                                                             <span class="dropdown-shop-text">Shop</span>
                                                             <span class="badge-new ms-2" style="font-size: 8px;">NEW</span>
                                                         </a>
@@ -1635,16 +2093,16 @@
                         "backgroundColor":"#4dc247",
                         "ctaText":"",
                         "borderRadius":"50",
-                        "marginLeft":"0",
-                        "marginBottom":"25",
-                        "marginRight":"50",
+                        "marginLeft":"14",
+                        "marginBottom":"88",
+                        "marginRight":"0",
                         "position":"left"
                     },
                     "brandSetting":{
-                        "brandName":"Tolleya Manager",
+                        "brandName":"OppoGlobe Support",
                         "brandSubTitle":"Typically replies during office hours",
                         "brandImg":"https://cdn.clare.ai/wati/images/WATI_logo_square_2.png",
-                        "welcomeText":"Thank you for contacting Us, Welcome to Tolleya Office.",
+                        "welcomeText":"Welcome to OppoGlobe. How can we help you today?",
                         "messageText":"{{page_link}}Hello, I have a question about",
                         "backgroundColor":"#0a5f54",
                         "ctaText":"Start Chat",
@@ -2424,7 +2882,7 @@
                                     </a>
                                     {% endif %}
                                     {% if photo.whatsapp_number %}
-                                    <a href="https://wa.me/{{ photo.whatsapp_number }}" target="_blank" class="store-link whatsapp-link">
+                                    <a href="https://wa.me/{{ photo.whatsapp_number }}" target="_blank" rel="noopener noreferrer" class="store-link whatsapp-link" onclick="event.stopPropagation();">
                                         <i class="fab fa-whatsapp"></i> WA
                                     </a>
                                     {% endif %}
@@ -2436,37 +2894,37 @@
                                 <!-- Social Media Icons - DYNAMIC from photo model -->
                                 <div class="social-store-badges">
                                     {% if photo.facebook_url %}
-                                    <a href="https://{{ photo.facebook_url }}" target="_blank" class="social-badge" title="Facebook">
+                                    <a href="https://{{ photo.facebook_url }}" target="_blank" rel="noopener noreferrer" class="social-badge" title="Facebook" onclick="event.stopPropagation();">
                                         <i class="fab fa-facebook-f"></i>
                                     </a>
                                     {% endif %}
                                     {% if photo.instagram_url %}
-                                    <a href="https://{{ photo.instagram_url }}" target="_blank" class="social-badge" title="Instagram">
+                                    <a href="https://{{ photo.instagram_url }}" target="_blank" rel="noopener noreferrer" class="social-badge" title="Instagram" onclick="event.stopPropagation();">
                                         <i class="fab fa-instagram"></i>
                                     </a>
                                     {% endif %}
                                     {% if photo.youtube_url %}
-                                    <a href="https://{{ photo.youtube_url }}" target="_blank" class="social-badge" title="YouTube">
+                                    <a href="https://{{ photo.youtube_url }}" target="_blank" rel="noopener noreferrer" class="social-badge" title="YouTube" onclick="event.stopPropagation();">
                                         <i class="fab fa-youtube"></i>
                                     </a>
                                     {% endif %}
                                     {% if photo.twitter_url %}
-                                    <a href="https://{{ photo.twitter_url }}" target="_blank" class="social-badge" title="Twitter">
+                                    <a href="https://{{ photo.twitter_url }}" target="_blank" rel="noopener noreferrer" class="social-badge" title="Twitter" onclick="event.stopPropagation();">
                                         <i class="fab fa-twitter"></i>
                                     </a>
                                     {% endif %}
                                     {% if photo.tiktok_url %}
-                                    <a href="https://{{ photo.tiktok_url }}" target="_blank" class="social-badge" title="TikTok">
+                                    <a href="https://{{ photo.tiktok_url }}" target="_blank" rel="noopener noreferrer" class="social-badge" title="TikTok" onclick="event.stopPropagation();">
                                         <i class="fab fa-tiktok"></i>
                                     </a>
                                     {% endif %}
                                     {% if photo.linkedin_url %}
-                                    <a href="https://{{ photo.linkedin_url }}" target="_blank" class="social-badge" title="LinkedIn">
+                                    <a href="https://{{ photo.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="social-badge" title="LinkedIn" onclick="event.stopPropagation();">
                                         <i class="fab fa-linkedin-in"></i>
                                     </a>
                                     {% endif %}
                                     {% if photo.pinterest_url %}
-                                    <a href="https://{{ photo.pinterest_url }}" target="_blank" class="social-badge" title="Pinterest">
+                                    <a href="https://{{ photo.pinterest_url }}" target="_blank" rel="noopener noreferrer" class="social-badge" title="Pinterest" onclick="event.stopPropagation();">
                                         <i class="fab fa-pinterest-p"></i>
                                     </a>
                                     {% endif %}
@@ -2552,25 +3010,31 @@
             modalTitle.textContent = description.length > 100 ? description.substring(0, 100) + '...' : description;
             modalDescription.textContent = description;
             modalDate.textContent = uploadDate;
-            currentProductUrl = websiteUrl ? `https://${websiteUrl}` : '#';
+            const normalizeExternalUrl = (value) => {
+                if (!value) return "";
+                let clean = String(value).trim();
+                if (!/^https?:\/\//i.test(clean)) clean = "https://" + clean;
+                return clean;
+            };
+            currentProductUrl = websiteUrl ? normalizeExternalUrl(websiteUrl) : '#';
             
             // Build social links dynamically
             let socialHtml = '';
             
             if (websiteUrl) {
-                socialHtml += `<a href="https://${websiteUrl}" target="_blank" title="Website"><i class="fas fa-globe"></i></a>`;
+                socialHtml += `<a href="${normalizeExternalUrl(websiteUrl)}" target="_blank" rel="noopener noreferrer" title="Website"><i class="fas fa-globe"></i></a>`;
             }
             if (facebookUrl) {
-                socialHtml += `<a href="https://${facebookUrl}" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>`;
+                socialHtml += `<a href="${normalizeExternalUrl(facebookUrl)}" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook-f"></i></a>`;
             }
             if (instagramUrl) {
-                socialHtml += `<a href="https://${instagramUrl}" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>`;
+                socialHtml += `<a href="${normalizeExternalUrl(instagramUrl)}" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a>`;
             }
             if (whatsappNumber) {
                 socialHtml += `<a href="https://wa.me/${whatsappNumber}" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>`;
             }
             if (youtubeUrl) {
-                socialHtml += `<a href="https://${youtubeUrl}" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>`;
+                socialHtml += `<a href="${normalizeExternalUrl(youtubeUrl)}" target="_blank" rel="noopener noreferrer" title="YouTube"><i class="fab fa-youtube"></i></a>`;
             }
             
             modalSocialLinks.innerHTML = socialHtml || '<span>No social links available</span>';
@@ -3035,7 +3499,7 @@
                     document.addEventListener('DOMContentLoaded', function() {
                         // Initialize search history manager
                         const searchHistory = {
-                            key: 'tolleya_category_search_history',
+                            key: 'oppoglobe_category_search_history',
                             maxItems: 8,
                             
                             getHistory() {
@@ -3889,7 +4353,7 @@
                                     <div class="news-image-container">
                                         <div class="news-image">
                                             <img src="{{ item.get_image }}" class="img-fluid" alt="{{ item.title }}">
-                                            <div class="watermark">tolleya.com</div>
+                                            <div class="watermark">oppoglobe.co.za</div>
                                         </div>
                                     </div>
                                     {% endif %}
@@ -4702,7 +5166,7 @@
             <!-- End Appointment -->
 
             <!-- Newsletter Area -->
-            <section class="newsletter section py-5">
+            <section class="newsletter section py-5 og-contact-section" id="contact-section">
                 <div class="container">
                     <div class="row align-items-center mb-5">
                         <!-- Newsletter Text -->
@@ -4715,10 +5179,10 @@
 
                         <!-- Newsletter Form -->
                         <div class="col-lg-6">
-                            <form method="POST" target="_blank" class="d-flex flex-column flex-sm-row align-items-start gap-2">
+                            <form method="POST" class="og-newsletter-form d-flex flex-column flex-sm-row align-items-stretch gap-2">
                                 {% csrf_token %}
-                                {{ subscription_form.as_p }}
-                                <button type="submit" class="btn btn-primary">Subscribe</button>
+                                <div class="og-newsletter-fields">{{ subscription_form.as_p }}</div>
+                                <button type="submit" class="btn btn-primary og-subscribe-button"><i class="icofont-paper-plane me-2"></i>Subscribe</button>
                             </form>
                         </div>
                     </div>
@@ -4744,7 +5208,7 @@
                                         <i class="icofont icofont-ui-call h4 me-3 text-primary"></i>
                                         <div>
                                             <h6 class="mb-1">+27 68 477 1271</h6>
-                                            <p class="mb-0 small">support@tolleya.vhembe.co.za</p>
+                                            <a class="og-contact-link small" href="mailto:madenet@proton.me">madenet@proton.me</a>
                                         </div>
                                     </div>
                                 </div>
@@ -4804,18 +5268,27 @@
                                     <h2>About Us</h2>
                                     <p>We are dedicated to supporting and enhancing the educational experience across our circuit's schools. Our mission is to provide guidance, resources, and leadership to ensure every student has access to quality education. Together, we strive to foster a collaborative environment where both educators and students can thrive.</p>
                                     <!-- Social -->
-                                    <ul class="social">
+                                    <ul class="social og-footer-social" aria-label="OppoGlobe social and contact links">
                                         <li>
-                                            <a href="https://web.facebook.com/people/Elim-Circuit/pfbid0g1Tbr4HZfKewd4Y8s7MiAe1XUmTLNzijSRCg49wMapeZKsuMHGiVX3bDqKuoteCbl/" target="_blank">
+                                            <a href="https://oppoglobe.co.za/" target="_blank" rel="noopener noreferrer" aria-label="OppoGlobe website" title="OppoGlobe website">
+                                                <i class="icofont-globe"></i>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="https://web.facebook.com/people/Elim-Circuit/pfbid0g1Tbr4HZfKewd4Y8s7MiAe1XUmTLNzijSRCg49wMapeZKsuMHGiVX3bDqKuoteCbl/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
                                                 <i class="icofont-facebook"></i>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="https://www.google.com/search?client=firefox-b-d&q=tolleya" target="_blank">
-                                                <i class="icofont-google-plus"></i>
+                                            <a href="https://wa.me/27671425751" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+                                                <i class="icofont-whatsapp"></i>
                                             </a>
                                         </li>
-                                        <li><a href="https://wa.me/0671425751"><i class="icofont-whatsapp"></i></a></li>
+                                        <li>
+                                            <a href="mailto:madenet@proton.me" aria-label="Email OppoGlobe" title="Email">
+                                                <i class="icofont-envelope"></i>
+                                            </a>
+                                        </li>
                                     </ul>
                                     <!-- End Social -->
                                 </div>
@@ -4865,10 +5338,10 @@
                                 <div class="single-footer">
                                     <h2>Newsletter</h2>
                                     <p>Subscribe to our newsletter to receive all our latest news and updates directly in your inbox. Stay informed about the latest happenings and never miss an update. Join our community today!</p>
-                                    <form method="POST" target="_blank" class="newsletter-inner">
+                                    <form method="POST" class="newsletter-inner og-footer-newsletter-form">
                                         {% csrf_token %}
-                                        {{ subscription_form.as_p }}
-                                        <button class="btn">Subscribe</button>
+                                        <div class="og-newsletter-fields">{{ subscription_form.as_p }}</div>
+                                        <button type="submit" class="btn og-subscribe-button"><i class="icofont-paper-plane me-2"></i>Subscribe</button>
                                     </form>
                                 </div>
                             </div>
@@ -4882,6 +5355,10 @@
                         <div class="row">
                             <div class="col-lg-12 col-md-12 col-12">
                                 <div class="copyright-content">
+                                    <a class="og-footer-brand" href="https://oppoglobe.co.za/" aria-label="Visit OppoGlobe">
+                                        <img src="{% static 'images/oppoglobe-logo.png' %}" alt="OppoGlobe">
+                                        <span>Visit OppoGlobe.co.za</span>
+                                    </a>
                                     <p>© Copyright 2024  |  All Rights Reserved by <a href="https://www.madenet.site" target="_blank">Madenet.Site</a> </p>
                                 </div>
                             </div>
@@ -4911,16 +5388,16 @@
                 </li>
                 <!-- NEW SHOP ITEM WITH LOGO -->
                 <li class="mobile-nav-item">
-                    <a href="https://tolleya.com" target="_blank" class="mobile-nav-link">
+                    <a href="https://oppoglobe.co.za/" class="mobile-nav-link">
                         <div class="mobile-shop-logo-container">
-                            <img src="{% static 'images/shop-logo.png' %}" alt="Shop" class="mobile-shop-logo">
+                            <img src="{% static 'images/oppoglobe-logo.png' %}" alt="OppoGlobe" class="mobile-shop-logo">
                             <span class="mobile-shop-badge">NEW</span>
                         </div>
-                        <span class="mobile-nav-text">Shop</span>
+                        <span class="mobile-nav-text">OppoGlobe</span>
                     </a>
                 </li>
                 <li class="mobile-nav-item">
-                    <a href="#searchDropdown" class="mobile-nav-link" onclick="document.getElementById('searchToggle').click();">
+                    <a href="#searchDropdown" class="mobile-nav-link" id="mobileSearchToggle" role="button" aria-controls="searchDropdown" aria-expanded="false">
                         <i class="icofont icofont-search"></i>
                         <span class="mobile-nav-text">Search</span>
                     </a>
