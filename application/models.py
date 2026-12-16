@@ -8,7 +8,6 @@ import re
 from django.conf import settings
 
 # Import for AI capabilities
-import anthropic
 import hashlib
 import os
 from datetime import datetime
