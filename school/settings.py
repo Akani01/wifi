@@ -76,7 +76,7 @@ CSRF_TRUSTED_ORIGINS = [
     "http://127.0.0.1:5173",
 ]
 
-
+WHITENOISE_MANIFEST_STRICT = False
 # ============================================================
 # CORS
 # ============================================================
@@ -146,7 +146,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django.contrib.sites',
     'django.contrib.sitemaps',
-
+    'ckeditor',
+    'ckeditor_uploader',
     # Utilities
     'django_extensions',
 
