@@ -16,13 +16,13 @@
 			{
 			  "@context": "https://schema.org",
 			  "@type": "Organization",
-			  "name": "Tolleya",
-			  "url": "https://tolleya.co.za",
-			  "logo": "https://tolleya.co.za/favicon.ico"
+			  "name": "Oppoglobe",
+			  "url": "https://Oppoglobe.co.za",
+			  "logo": "https://oppoglobe.co.za/favicon.ico"
 			}
 		</script>
 		<!-- Title -->
-        <title>Tolleya</title>
+        <title>TheCmS</title>
 
         <!-- Favicon -->
         <link rel="icon" type="image/png" href="{% url 'favicon' %}">
@@ -1193,20 +1193,6 @@
         <!-- ========== DESKTOP SIDE NAVBAR - UPDATED WITH SHOP LOGO ========== -->
         <nav class="desktop-side-navbar">
             <hr>
-            
-            <!-- SHOP LOGO SECTION - NEWLY ADDED -->
-            <div class="side-nav-shop-logo">
-                <div class="shop-logo-container">
-                    <img src="{% static 'images/shop-logo.png' %}" alt="Tolleya Shop" class="shop-logo-large">
-                    <span class="shop-logo-badge">NEW</span>
-                </div>
-                <div class="side-nav-shop-info">
-                    <div class="side-nav-shop-title">Tolleya Shop</div>
-                    <div class="side-nav-shop-subtitle">Shop Now →</div>
-                </div>
-                <a href="https://tolleya.com" target="_blank" class="stretched-link"></a>
-            </div>
-            
             <ul class="side-nav-items">
                 <!-- REGULAR NAVIGATION ITEMS (Shop link removed from here since we added logo above) -->
                 <li class="side-nav-item">
@@ -1321,7 +1307,7 @@
                 </li>
                 
                 <li class="side-nav-item">
-                    <a href="https://tolleya.com" target="_blank" class="side-nav-link">
+                    <a href="https://oppoglobe.co.za" target="_blank" class="side-nav-link">
                         <i class="icofont icofont-briefcase"></i>
                         Apply for Jobs
                     </a>
@@ -1546,13 +1532,6 @@
                                                 <ul class="dropdown-menu dropdown-menu-left" id="dropdownMenu">
                                                     <li><a href="{% url 'index' %}">Home</a></li>
                                                     <!-- NEW SHOP LINK WITH LOGO -->
-                                                    <li>
-                                                        <a href="https://tolleya.com" target="_blank" class="dropdown-shop-item">
-                                                            <img src="{% static 'images/shop-logo.png' %}" alt="Shop" class="dropdown-shop-logo">
-                                                            <span class="dropdown-shop-text">Shop</span>
-                                                            <span class="badge-new ms-2" style="font-size: 8px;">NEW</span>
-                                                        </a>
-                                                    </li>
                                                     <li><a href="{% url 'help' %}">Help</a></li>
                                                     <li><a href="{% url 'services' %}">Services</a></li>
                                                     <li><a href="{% url 'college_list' %}">College & Universities</a></li>
@@ -1641,10 +1620,10 @@
                         "position":"left"
                     },
                     "brandSetting":{
-                        "brandName":"Tolleya Manager",
+                        "brandName":"Madenet",
                         "brandSubTitle":"Typically replies during office hours",
                         "brandImg":"https://cdn.clare.ai/wati/images/WATI_logo_square_2.png",
-                        "welcomeText":"Thank you for contacting Us, Welcome to Tolleya Office.",
+                        "welcomeText":"Thank you for contacting Us, Welcome to Madenet pty ltd",
                         "messageText":"{{page_link}}Hello, I have a question about",
                         "backgroundColor":"#0a5f54",
                         "ctaText":"Start Chat",
@@ -3035,7 +3014,7 @@
                     document.addEventListener('DOMContentLoaded', function() {
                         // Initialize search history manager
                         const searchHistory = {
-                            key: 'tolleya_category_search_history',
+                            key: 'oppoglobe_category_search_history',
                             maxItems: 8,
                             
                             getHistory() {
@@ -3889,7 +3868,7 @@
                                     <div class="news-image-container">
                                         <div class="news-image">
                                             <img src="{{ item.get_image }}" class="img-fluid" alt="{{ item.title }}">
-                                            <div class="watermark">tolleya.com</div>
+                                            <div class="watermark">oppoglobe.co.za</div>
                                         </div>
                                     </div>
                                     {% endif %}
@@ -4744,7 +4723,7 @@
                                         <i class="icofont icofont-ui-call h4 me-3 text-primary"></i>
                                         <div>
                                             <h6 class="mb-1">+27 68 477 1271</h6>
-                                            <p class="mb-0 small">support@tolleya.vhembe.co.za</p>
+                                            <p class="mb-0 small">madenet@proton.me</p>
                                         </div>
                                     </div>
                                 </div>
@@ -4811,7 +4790,7 @@
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="https://www.google.com/search?client=firefox-b-d&q=tolleya" target="_blank">
+                                            <a href="https://www.google.com/search?client=firefox-b-d&q=oppoglobe" target="_blank">
                                                 <i class="icofont-google-plus"></i>
                                             </a>
                                         </li>
@@ -4910,15 +4889,6 @@
                     </a>
                 </li>
                 <!-- NEW SHOP ITEM WITH LOGO -->
-                <li class="mobile-nav-item">
-                    <a href="https://tolleya.com" target="_blank" class="mobile-nav-link">
-                        <div class="mobile-shop-logo-container">
-                            <img src="{% static 'images/shop-logo.png' %}" alt="Shop" class="mobile-shop-logo">
-                            <span class="mobile-shop-badge">NEW</span>
-                        </div>
-                        <span class="mobile-nav-text">Shop</span>
-                    </a>
-                </li>
                 <li class="mobile-nav-item">
                     <a href="#searchDropdown" class="mobile-nav-link" onclick="document.getElementById('searchToggle').click();">
                         <i class="icofont icofont-search"></i>
