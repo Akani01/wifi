@@ -52,17 +52,13 @@ urlpatterns = [
     path('ai/', views.ai_services, name='ai'),  # Short alias
     path('ai-config/', views.ai_services, name='ai_config'),  # Another alias
     
-    path('ai-service/add/', views.add_ai_service, name='add_ai_service'),
-    path('ai/add/', views.add_ai_service, name='ai_add'),  # Short alias
     
-    path('ai-service/edit/<int:pk>/', views.edit_ai_service, name='edit_ai_service'),
-    path('ai/edit/<int:pk>/', views.edit_ai_service, name='ai_edit'),  # Short alias
+    
+
     
     path('ai-service/delete/<int:pk>/', views.delete_ai_service, name='delete_ai_service'),
     path('ai/delete/<int:pk>/', views.delete_ai_service, name='ai_delete'),  # Short alias
     
-    path('ai-service/test/<int:pk>/', views.test_ai_service, name='test_ai_service'),
-    path('ai/test/<int:pk>/', views.test_ai_service, name='ai_test'),  # Short alias
     
     # ===== UNIVERSITY SELECTION (Integration with college app) =====
     path('select-university/', views.select_university, name='select_university'),

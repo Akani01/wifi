@@ -39,8 +39,6 @@ logger = logging.getLogger(__name__)
 
 # ===== FIXED EXISTING VIEWS =====
 # Add these imports at the top of your views.py
-import openai
-import anthropic
 from django.core.cache import cache
 
 # ===== AI TESTING VIEWS =====
@@ -109,71 +107,6 @@ def run_ai_test(request):
     
     return redirect('test_ai')
 
-
-def test_ai_service(service, prompt):
-    """Helper function to test an AI service"""
-    try:
-        if service.provider == 'openai':
-            client = openai.OpenAI(
-                api_key=service.api_key,
-                base_url=service.base_url if service.base_url else None
-            )
-            
-            response = client.chat.completions.create(
-                model=service.model_name,
-                messages=[{"role": "user", "content": prompt}],
-                max_tokens=100,
-                temperature=0.1
-            )
-            
-            result = {
-                'success': True,
-                'response': response.choices[0].message.content.strip(),
-                'tokens_used': response.usage.total_tokens if response.usage else 50
-            }
-            
-        elif service.provider == 'anthropic':
-            client = anthropic.Anthropic(api_key=service.api_key)
-            
-            response = client.messages.create(
-                model=service.model_name,
-                max_tokens=100,
-                temperature=0.1,
-                messages=[{"role": "user", "content": prompt}]
-            )
-            
-            result = {
-                'success': True,
-                'response': response.content[0].text.strip(),
-                'tokens_used': 100
-            }
-            
-        else:
-            result = {
-                'success': False,
-                'error': f'Provider {service.provider} not implemented'
-            }
-        
-        # Record usage if successful
-        if result.get('success'):
-            service.total_requests += 1
-            service.total_tokens += result.get('tokens_used', 0)
-            service.last_used = timezone.now()
-            service.save()
-            
-            # Update cache for rate limiting
-            cache_key = f"ai_service_{service.id}_minute_count"
-            current = cache.get(cache_key, 0)
-            cache.set(cache_key, current + 1, 60)
-        
-        return result
-        
-    except Exception as e:
-        logger.error(f"AI test error for {service.name}: {e}")
-        return {
-            'success': False,
-            'error': str(e)
-        }
 
 
 @login_required
@@ -1154,52 +1087,6 @@ def ai_services(request):
     return render(request, 'applications/ai_services.html', context)
 
 
-@login_required
-def add_ai_service(request):
-    """Add a new AI service"""
-    if not request.user.is_staff:
-        messages.error(request, "You don't have permission to add AI services.")
-        return redirect('ai_services')
-    
-    if request.method == 'POST':
-        try:
-            service = AIService.objects.create(
-                name=request.POST.get('name'),
-                provider=request.POST.get('provider'),
-                api_key=request.POST.get('api_key'),
-                base_url=request.POST.get('base_url', ''),
-                model_name=request.POST.get('model_name'),
-                max_tokens=int(request.POST.get('max_tokens', 4000)),
-                temperature=float(request.POST.get('temperature', 0.1)),
-                is_active=request.POST.get('is_active') == 'on',
-                priority=int(request.POST.get('priority', 1)),
-                requests_per_minute=int(request.POST.get('requests_per_minute', 60)),
-                requests_per_day=int(request.POST.get('requests_per_day', 1000)),
-            )
-            
-            messages.success(request, f'AI service "{service.name}" added successfully!')
-            return redirect('ai_services')
-            
-        except Exception as e:
-            logger.error(f"Error adding AI service: {e}")
-            messages.error(request, f'Error adding AI service: {str(e)}')
-    
-    # Provider choices
-    provider_choices = [
-        ('openai', 'OpenAI (GPT-4, GPT-3.5)'),
-        ('anthropic', 'Anthropic (Claude)'),
-        ('google', 'Google (Gemini)'),
-        ('huggingface', 'Hugging Face'),
-    ]
-    
-    context = {
-        'provider_choices': provider_choices,
-        'page_title': 'Add AI Service',
-    }
-    
-    return render(request, 'applications/add_ai_service.html', context)
-
-
 # ===== API ENDPOINTS =====
 
 @login_required
@@ -1349,62 +1236,6 @@ def health_check(request):
 
 # ===== IMPLEMENTED VIEWS =====
 
-@login_required
-def edit_ai_service(request, pk):
-    """Edit an existing AI service"""
-    if not request.user.is_staff:
-        messages.error(request, "You don't have permission to edit AI services.")
-        return redirect('ai_services')
-    
-    service = get_object_or_404(AIService, pk=pk)
-    
-    if request.method == 'POST':
-        try:
-            service.name = request.POST.get('name')
-            service.provider = request.POST.get('provider')
-            
-            # Only update API key if provided (not masked)
-            new_api_key = request.POST.get('api_key')
-            if new_api_key and new_api_key != '********':
-                service.api_key = new_api_key
-            
-            service.base_url = request.POST.get('base_url', '')
-            service.model_name = request.POST.get('model_name')
-            service.max_tokens = int(request.POST.get('max_tokens', 4000))
-            service.temperature = float(request.POST.get('temperature', 0.1))
-            service.is_active = request.POST.get('is_active') == 'on'
-            service.priority = int(request.POST.get('priority', 1))
-            service.requests_per_minute = int(request.POST.get('requests_per_minute', 60))
-            service.requests_per_day = int(request.POST.get('requests_per_day', 1000))
-            
-            service.save()
-            
-            messages.success(request, f'AI service "{service.name}" updated successfully!')
-            return redirect('ai_services')
-            
-        except Exception as e:
-            logger.error(f"Error updating AI service: {e}")
-            messages.error(request, f'Error updating AI service: {str(e)}')
-    
-    # Provider choices
-    provider_choices = [
-        ('openai', 'OpenAI (GPT-4, GPT-3.5)'),
-        ('anthropic', 'Anthropic (Claude)'),
-        ('google', 'Google (Gemini)'),
-        ('huggingface', 'Hugging Face'),
-    ]
-    
-    # Mask API key for display
-    masked_api_key = '********' if service.api_key else ''
-    
-    context = {
-        'service': service,
-        'provider_choices': provider_choices,
-        'masked_api_key': masked_api_key,
-        'page_title': f'Edit {service.name}',
-    }
-    
-    return render(request, 'applications/edit_ai_service.html', context)
 
 
 @login_required

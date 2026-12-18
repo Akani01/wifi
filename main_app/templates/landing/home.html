@@ -4177,61 +4177,129 @@
                     <div class="row">
                         <div class="col-lg-12 text-center">
                             <div class="section-title">
-                                <h2>Available Bursaries</h2>
-                                <p>Explore the available bursaries and apply for the one that suits you best.</p>
+                                <h2>Available Bursaries &amp; Opportunities</h2>
+                                <p>Explore bursaries, scholarships, internships, learnerships, funding and other student opportunities.</p>
                             </div>
                         </div>
                     </div>
+
                     <div class="row">
                         {% for bursary in bursaries %}
                         <div class="col-lg-3 col-md-6 col-12 mb-4">
                             <div class="custom-container">
-                                <div class="card custom-card bursary-click-card" onclick="splashView(this)" data-url="{% url 'bursary_detail' pk=bursary.pk %}">
+                                <div class="card custom-card bursary-click-card"
+                                     onclick="splashView(this)"
+                                     data-url="{% url 'bursary_detail' pk=bursary.pk %}">
+
                                     <div class="card-image-wrapper">
-                                        <img class="image-thumbnail" src="{{ bursary.get_picture }}" alt="{{ bursary.title }}" onerror="this.src='https://via.placeholder.com/400x250/667eea/ffffff?text=Bursary+Image'">
+                                        <img class="image-thumbnail"
+                                             src="{{ bursary.get_picture }}"
+                                             alt="{{ bursary.title }}"
+                                             loading="lazy"
+                                             onerror="this.onerror=null; this.src='https://via.placeholder.com/400x250/667eea/ffffff?text=Opportunity';">
                                     </div>
+
                                     <div class="card-body">
                                         <h5 class="card-title">{{ bursary.title|truncatechars:80 }}</h5>
-                                        
+
+                                        {% if bursary.summary %}
                                         <p class="card-text readmore-text" style="display:none;">
-                                            {{ bursary.summary }}
+                                            {{ bursary.summary|truncatechars:1200 }}
                                         </p>
-                                        <button class="btn btn-link readmore-btn" onclick="event.stopPropagation(); toggleReadMore(this);">
+                                        <button type="button"
+                                                class="btn btn-link readmore-btn"
+                                                onclick="event.stopPropagation(); toggleReadMore(this);">
                                             Read More
                                         </button>
-                                        
-                                        <p class="card-text mt-2 mb-2"><strong>Posted as:</strong> {{ bursary.get_posted_as_display }}</p>
-                                        <p class="card-text mb-2"><strong>Uploaded on:</strong> {{ bursary.upload_time }}</p>
-                                        
-                                        <!-- Social/Share Icons -->
+                                        {% endif %}
+
+                                        <p class="card-text mt-2 mb-1">
+                                            <strong>Opportunity:</strong> {{ bursary.get_posted_as_display }}
+                                        </p>
+
+                                        {% if bursary.content_type %}
+                                        <p class="card-text mb-1">
+                                            <strong>Category:</strong> {{ bursary.content_type }}
+                                        </p>
+                                        {% endif %}
+
+                                        {% if bursary.closing_date %}
+                                        <p class="card-text mb-1">
+                                            <strong>Closing date:</strong> {{ bursary.closing_date|date:"d M Y" }}
+                                        </p>
+                                        {% endif %}
+
+                                        {% if bursary.source_name %}
+                                        <p class="card-text mb-1">
+                                            <strong>Source:</strong> {{ bursary.source_name }}
+                                        </p>
+                                        {% endif %}
+
+                                        <p class="card-text mb-2">
+                                            <strong>Published:</strong> {{ bursary.upload_time|date:"d M Y" }}
+                                        </p>
+
                                         <div class="social-icons mt-3">
-                                            <button class="icon-link share-btn" onclick="event.stopPropagation(); shareItem('{{ bursary.title }}', '{% url 'bursary_detail' pk=bursary.pk %}', '{{ bursary.get_picture }}')">
+                                            <button type="button"
+                                                    class="icon-link bursary-share-btn"
+                                                    aria-label="Share {{ bursary.title|escape }}"
+                                                    onclick="event.stopPropagation(); shareItem('{{ bursary.title|escapejs }}', '{% url 'bursary_detail' pk=bursary.pk %}', '{{ bursary.get_picture|escapejs }}');">
                                                 <i class="fas fa-share-alt"></i>
                                             </button>
+
                                             {% if request.user.is_superuser %}
-                                            <a href="{% url 'bursary_update' pk=bursary.pk %}" class="icon-link" onclick="event.stopPropagation();">
+                                            <a href="{% url 'bursary_update' pk=bursary.pk %}"
+                                               class="icon-link"
+                                               aria-label="Edit opportunity"
+                                               onclick="event.stopPropagation();">
                                                 <i class="fas fa-pencil-alt"></i>
                                             </a>
-                                            <a href="{% url 'bursary_delete' pk=bursary.pk %}" class="icon-link" onclick="event.stopPropagation();">
+                                            <a href="{% url 'bursary_delete' pk=bursary.pk %}"
+                                               class="icon-link"
+                                               aria-label="Delete opportunity"
+                                               onclick="event.stopPropagation();">
                                                 <i class="fas fa-trash-alt"></i>
                                             </a>
                                             {% endif %}
                                         </div>
-                                        
-                                        <!-- ACTION BUTTONS ROW -->
-                                        <div class="d-flex gap-2 mt-3">
-                                            <a href="{% url 'bursary_detail' pk=bursary.pk %}" target="_blank" class="btn btn-outline-primary btn-sm flex-grow-1" onclick="event.stopPropagation();">
-                                                <i class="fas fa-info-circle"></i> Details
+
+                                        <div class="d-flex flex-column gap-2 mt-3">
+                                            <a href="{% url 'bursary_detail' pk=bursary.pk %}"
+                                               class="btn btn-outline-primary btn-sm"
+                                               onclick="event.stopPropagation();">
+                                                <i class="fas fa-book-open"></i> Read Full Details
                                             </a>
-                                            <a href="{% url 'addapplication' %}?bursary={{ bursary.title|urlencode }}" class="btn btn-success btn-sm flex-grow-1" onclick="event.stopPropagation();">
-                                                <i class="fas fa-hand-holding-usd"></i> Apply
+
+                                            {% if bursary.website_url %}
+                                            <a href="{{ bursary.website_url }}"
+                                               target="_blank"
+                                               rel="noopener noreferrer"
+                                               class="btn btn-success btn-sm"
+                                               onclick="event.stopPropagation();">
+                                                <i class="fas fa-globe"></i> Official Application Website
+                                            </a>
+                                            {% endif %}
+
+                                            {% if bursary.source_url %}
+                                            <a href="{{ bursary.source_url }}"
+                                               target="_blank"
+                                               rel="noopener noreferrer"
+                                               class="btn btn-outline-secondary btn-sm"
+                                               onclick="event.stopPropagation();">
+                                                <i class="fas fa-external-link-alt"></i> Original Source Article
+                                            </a>
+                                            {% endif %}
+
+                                            <a href="{% url 'addapplication' %}?bursary={{ bursary.title|urlencode }}"
+                                               class="btn btn-primary btn-sm"
+                                               onclick="event.stopPropagation();">
+                                                <i class="fas fa-file-alt"></i> OppoGlobe Quick Apply
                                             </a>
                                         </div>
-                                        
-                                        <!-- Quick Apply Badge -->
+
                                         <div class="mt-2 text-center">
                                             <small class="text-success">
-                                                <i class="fas fa-bolt"></i> Quick apply in 5 minutes
+                                                <i class="fas fa-check-circle"></i> Opportunity details available
                                             </small>
                                         </div>
                                     </div>
@@ -4241,12 +4309,12 @@
                         {% empty %}
                         <div class="col-12 text-center">
                             <div class="alert alert-info">
-                                <h3>No Bursaries Available</h3>
+                                <h3>No Opportunities Available</h3>
                                 <p>
-                                    Check back later for new bursary opportunities!
+                                    Check back later for new bursaries and student opportunities.
                                     {% if request.user.is_superuser %}
                                     <br>
-                                    <a href="{% url 'bursary_add' %}" class="btn btn-primary mt-2">Add Bursary Now</a>
+                                    <a href="{% url 'bursary_add' %}" class="btn btn-primary mt-2">Add Opportunity Now</a>
                                     {% endif %}
                                 </p>
                             </div>

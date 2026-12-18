@@ -1,5 +1,7 @@
+
 {% extends 'main_app/base.html' %}
 {% load static %}
+
 {% block title %}{{ bursary.title }} | Bursary Detail{% endblock title %}
 
 {% block content %}
@@ -7,75 +9,226 @@
 <nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
     <ol class="breadcrumb">
         <li class="breadcrumb-item"><a href="/">Home</a></li>
-        <li class="breadcrumb-item"><a href="{% url 'bursary_list' %}">Bursary List</a></li>
-        <li class="breadcrumb-item active" aria-current="page">{{ bursary.title }}</li>
+        <li class="breadcrumb-item">
+            <a href="{% url 'bursary_list' %}">Bursary List</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+            {{ bursary.title }}
+        </li>
     </ol>
 </nav>
 
-<div class="title-1"><i class="fas fa-graduation-cap"></i> {{ bursary.title }}</div>
+<div class="title-1">
+    <i class="fas fa-graduation-cap"></i> {{ bursary.title }}
+</div>
 
 <div class="row mt-4">
-    <div class="col-md-4 text-center">
-        <img src="{{ bursary.get_picture }}" alt="{{ bursary.title }}" class="img-thumbnail" style="max-width: 200px;">
+
+    <!-- Opportunity image -->
+    <div class="col-md-4 text-center mb-4">
+        <img
+            src="{{ bursary.get_picture }}"
+            alt="{{ bursary.title }}"
+            class="img-thumbnail"
+            style="max-width: 200px; width: 100%;"
+        >
     </div>
+
+    <!-- Opportunity information -->
     <div class="col-md-8">
-        <p><strong>Summary:</strong><br>{{ bursary.summary|linebreaks }}</p>
-        <p><strong>Posted As:</strong> {{ bursary.get_posted_as_display }}</p>
-        <p><strong>Uploaded On:</strong> {{ bursary.upload_time }}</p>
 
-        <a href="https://{{ bursary.website_url|cut:'https://'|cut:'http://' }}" target="_blank" class="btn btn-sm btn-primary">
-            Visit Official Website <i class="fas fa-external-link-alt"></i>
-        </a>
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
 
-        <button class="btn btn-outline-secondary btn-sm share-btn mt-2"
-                data-title="{{ bursary.title }}"
-                data-url="{% url 'bursary_detail' pk=bursary.pk %}"
-                data-img="{{ bursary.get_picture }}">
-            <i class="fas fa-share-alt"></i> Share
-        </button>
+                <h5 class="mb-3">
+                    <i class="fas fa-info-circle"></i>
+                    Opportunity Information
+                </h5>
 
-        {% if request.user.is_superuser %}
-        <div class="mt-4">
-            <a href="{% url 'bursary_update' pk=bursary.pk %}" class="btn btn-warning btn-sm me-2">
-                <i class="fas fa-pencil-alt"></i> Edit
-            </a>
-            <a href="{% url 'bursary_delete' pk=bursary.pk %}" class="btn btn-danger btn-sm">
-                <i class="fas fa-trash-alt"></i> Delete
+                <p>
+                    <strong>Posted As:</strong>
+                    {{ bursary.get_posted_as_display }}
+                </p>
+
+                {% if bursary.category %}
+                <p>
+                    <strong>Category:</strong>
+                    {{ bursary.category }}
+                </p>
+                {% endif %}
+
+                {% if bursary.closing_date %}
+                <p>
+                    <strong>Closing Date:</strong>
+                    {{ bursary.closing_date|date:"d M Y" }}
+                </p>
+                {% endif %}
+
+                <p>
+                    <strong>Uploaded On:</strong>
+                    {{ bursary.upload_time|date:"d M Y, H:i" }}
+                </p>
+
+                {% if bursary.source_name %}
+                <p>
+                    <strong>Information Source:</strong>
+                    {{ bursary.source_name }}
+                </p>
+                {% endif %}
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- FULL OPPORTUNITY DESCRIPTION -->
+<div class="card shadow-sm mt-3 mb-4">
+    <div class="card-body">
+
+        <h4 class="mb-3">
+            <i class="fas fa-file-alt"></i>
+            Full Opportunity Details
+        </h4>
+
+        {% if bursary.summary %}
+            <div class="bursary-full-description"
+                 style="white-space: normal; line-height: 1.8; overflow-wrap: anywhere;">
+
+                {{ bursary.summary|linebreaks }}
+
+            </div>
+        {% else %}
+            <p class="text-muted">
+                Full opportunity details are not currently available.
+                Please use the original listing link below.
+            </p>
+        {% endif %}
+
+    </div>
+</div>
+
+<!-- SOURCE AND APPLICATION LINKS -->
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+
+        <h4 class="mb-3">
+            <i class="fas fa-link"></i>
+            Important Links
+        </h4>
+
+        {% if bursary.website_url %}
+        <div class="mb-3">
+            <strong>Official Company / Application Website</strong>
+            <p class="text-muted mb-2">
+                Visit the organisation's website or application portal.
+            </p>
+
+            <a href="{{ bursary.website_url }}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-primary btn-sm">
+                <i class="fas fa-external-link-alt"></i>
+                Visit Official Website / Apply
             </a>
         </div>
         {% endif %}
+
+        {% if bursary.source_url %}
+        <div class="mb-3">
+            <strong>Original Information Source</strong>
+            <p class="text-muted mb-2">
+                Read the original publication and verify the opportunity
+                details from the source.
+            </p>
+
+            <a href="{{ bursary.source_url }}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-outline-primary btn-sm">
+                <i class="fas fa-newspaper"></i>
+                View Original Listing
+            </a>
+        </div>
+        {% endif %}
+
+        {% if not bursary.website_url and not bursary.source_url %}
+        <p class="text-muted">
+            No external links are currently available.
+        </p>
+        {% endif %}
+
     </div>
+</div>
+
+<!-- SHARE AND ADMIN ACTIONS -->
+<div class="mb-4">
+
+    <button class="btn btn-outline-secondary btn-sm share-btn mt-2"
+            data-title="{{ bursary.title }}"
+            data-url="{% url 'bursary_detail' pk=bursary.pk %}"
+            data-img="{{ bursary.get_picture }}">
+
+        <i class="fas fa-share-alt"></i> Share Opportunity
+
+    </button>
+
+    {% if request.user.is_superuser %}
+    <div class="mt-4">
+
+        <a href="{% url 'bursary_update' pk=bursary.pk %}"
+           class="btn btn-warning btn-sm me-2">
+            <i class="fas fa-pencil-alt"></i> Edit
+        </a>
+
+        <a href="{% url 'bursary_delete' pk=bursary.pk %}"
+           class="btn btn-danger btn-sm">
+            <i class="fas fa-trash-alt"></i> Delete
+        </a>
+
+    </div>
+    {% endif %}
+
 </div>
 
 <!-- Share JS -->
 <script>
-  document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', function () {
+
     const shareBtn = document.querySelector('.share-btn');
+
     if (shareBtn) {
-      shareBtn.addEventListener('click', async function () {
-        const title = this.getAttribute('data-title');
-        const path = this.getAttribute('data-url');
-        const fullUrl = window.location.origin + path;
+        shareBtn.addEventListener('click', async function () {
 
-        const shareText = `${title}\nView it here: ${fullUrl}`;
+            const title = this.getAttribute('data-title');
+            const path = this.getAttribute('data-url');
+            const fullUrl = window.location.origin + path;
 
-        if (navigator.share) {
-          try {
-            await navigator.share({
-              title: title,
-              text: shareText,
-              url: fullUrl
-            });
-          } catch (err) {
-            console.error('Share failed:', err);
-          }
-        } else {
-          const encoded = encodeURIComponent(shareText);
-          window.open(`https://wa.me/?text=${encoded}`, '_blank');
-        }
-      });
+            const shareText =
+                `${title}\nView this opportunity: ${fullUrl}`;
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: title,
+                        text: shareText,
+                        url: fullUrl
+                    });
+                } catch (err) {
+                    console.error('Share failed:', err);
+                }
+            } else {
+                const encoded = encodeURIComponent(shareText);
+                window.open(
+                    `https://wa.me/?text=${encoded}`,
+                    '_blank'
+                );
+            }
+
+        });
     }
-  });
+
+});
 </script>
 
 {% endblock content %}

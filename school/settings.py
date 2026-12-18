@@ -182,7 +182,7 @@ INSTALLED_APPS = [
     'job',
     'main_app.apps.MainAppConfig',
     'hiring',
-
+  
     # Communication
     'channels',
     'corsheaders',
@@ -199,6 +199,28 @@ INSTALLED_APPS = [
 ]
 
 
+# =====================================
+# THECMS BURSARY SYNCHRONISATION
+# =====================================
+
+BURSARY_SYNC_MODEL = "bursary.Bursary"
+
+BURSARY_SYNC_SOURCE_SITE = "https://www.zabursaries.co.za"
+
+BURSARY_SYNC_ENABLED = True
+
+BURSARY_SYNC_DEFAULT_SOURCE = "SA Bursaries"
+
+BURSARY_SYNC_DEFAULT_SOURCE_TYPE = "zabursaries"
+
+BURSARY_SYNC_REQUEST_TIMEOUT = 30
+
+BURSARY_SYNC_REQUEST_DELAY = 2
+
+BURSARY_SYNC_USER_AGENT = (
+    "TheCMS-BursaryImporter/1.0 "
+    "(https://thecms.co.za)"
+)
 # ============================================================
 # CUSTOM USER
 # ============================================================
